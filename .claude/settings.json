@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./**/.env)",
+      "Read(./**/.env.*)",
+      "Read(./1_account_auditor/audit_report.*)",
+      "Read(./3_competitor_radar/snapshot_*.txt)",
+      "Read(./**/__pycache__/**)",
+      "Read(./graphify-out/graph.json)",
+      "Read(./graphify-out/graph.html)"
+    ]
+  }
+}
