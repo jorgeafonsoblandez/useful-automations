@@ -2,12 +2,14 @@
 
 Have you ever wondered how many random companies have your email address, or how many newsletters you are subscribed to? 
 
-Instead of using services like *Unroll.me* (which read and sell your data to third parties), this open-source Python script runs **100% locally on your machine**. It securely connects to your inbox, extracts the top domains sending you automated emails, and then uses Google's Gemini AI to generate a Markdown report with direct links to **Delete your Account** or **Unsubscribe**.
+Instead of using services like *Unroll.me* (which read and sell your data to third parties), this open-source Python script runs **100% locally on your machine**. It connects to your inbox read-only, groups the companies sending you automated email, and writes an HTML report with each company's **real unsubscribe link** and an optional AI-suggested **delete your account** page.
 
 ## ✨ Features
-- **Privacy First:** Connects directly via IMAP. Your emails never leave your computer.
-- **Lightning Fast:** Uses batched IMAP fetching to process 1,000 emails in seconds.
-- **AI Action Plan:** Automatically finds the exact account deletion URLs for the companies holding your data.
+- **Privacy first:** connects directly over IMAP in read-only mode and reads headers only (`BODY.PEEK`), so nothing is marked as read. Only company domains are ever sent to the AI, never your email content.
+- **Real unsubscribe links:** taken from each email's `List-Unsubscribe` header (RFC 2369), not guessed by an AI. One-click links (RFC 8058) are tagged.
+- **Smart grouping:** subdomains are merged into one company (`news.shop.co.nz` and `orders.shop.co.nz` become `shop.co.nz`), with email count and date of the last email.
+- **Fast:** batched IMAP fetching reads 3,000 emails in a few round-trips.
+- **AI delete links (optional):** Gemini suggests each company's account-deletion page using structured JSON output. Without a `GEMINI_API_KEY` the report still works, with unsubscribe links only.
 
 ## 🚀 How to Use
 
@@ -37,7 +39,7 @@ python scanner.py
 *(Note for Windows users: If `pip` or `python` are not recognized, use `py -m pip install -r requirements.txt` and `py scanner.py`).*
 
 ### 4. Clean up your footprint!
-Once the script finishes, it will generate an `audit_report.html` file in the same folder. Open it to find your personalized account deletion links!
+Once the script finishes, it writes `audit_report.html` in the same folder. Open it to unsubscribe and delete accounts. The delete links are AI suggestions, so check each page before you use it.
 ---
 
 ## ☁️ How to run in the Cloud (via GitHub)
@@ -49,4 +51,4 @@ If you prefer not to install Python locally, you can run the Auditor securely on
    - AUDITOR_APP_PASSWORD: Your 16-character App Password
    - AUDITOR_GEMINI_KEY: Your Gemini API Key
 3. Go to the **Actions** tab, click **Account Auditor (Manual)**, and click **Run workflow**.
-4. When it finishes, click on the completed run and scroll to the bottom to download your \audit_report.html\ artifact!
+4. When it finishes, click on the completed run and scroll to the bottom to download your `audit_report.html` artifact!

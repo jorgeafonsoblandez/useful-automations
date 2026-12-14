@@ -3,6 +3,9 @@ name: Account Auditor (Manual)
 on:
   workflow_dispatch: {} # Allows manual triggering from the Actions tab
 
+permissions:
+  contents: read
+
 jobs:
   run-audit:
     runs-on: ubuntu-latest
@@ -23,6 +26,7 @@ jobs:
           EMAIL_ACCOUNT: ${{ secrets.AUDITOR_EMAIL }}
           APP_PASSWORD: ${{ secrets.AUDITOR_APP_PASSWORD }}
           GEMINI_API_KEY: ${{ secrets.AUDITOR_GEMINI_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }} # optional repository variable
         run: python scanner.py
 
       - name: Upload HTML Report
