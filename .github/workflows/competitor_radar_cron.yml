@@ -6,16 +6,17 @@ on:
     - cron: "0 8 * * *"
   workflow_dispatch: {} # Allows manual triggering from the Actions tab
 
+permissions:
+  contents: read # Snapshots live in the Actions cache, not in the repo
+
 jobs:
   check-competitor:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write # Needed to commit the snapshot back to the repo
     steps:
       - uses: actions/checkout@v4
 
-      - name: Cache snapshots
-        uses: actions/cache@v4
+      - name: Restore snapshots
+        uses: actions/cache/restore@v4
         with:
           path: 3_competitor_radar/snapshot_*.txt
           key: competitor-snapshots-${{ github.run_id }}
@@ -25,6 +26,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
+          cache-dependency-path: 3_competitor_radar/requirements.txt
 
       - name: Install dependencies
         working-directory: ./3_competitor_radar
@@ -37,3 +40,12 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.RADAR_CHAT_ID }}
           TARGET_URLS: ${{ secrets.RADAR_TARGET_URLS }}
         run: python radar.py
+
+      # Save even when one target failed, so the targets that worked
+      # keep their new snapshot and do not alert twice.
+      - name: Save snapshots
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: 3_competitor_radar/snapshot_*.txt
+          key: competitor-snapshots-${{ github.run_id }}
