@@ -11,6 +11,7 @@ Monorepo of three standalone Python automations. Each folder has its own `README
 - `audit_report.*` and `snapshot_*.txt` can contain personal data. Don't open them unless I ask.
 - Each tool is independent: install and run per folder (`pip install -r requirements.txt`, then run the script).
 - Keep them dependency-light: prefer the standard library over new packages.
+- Tests live in each tool's `tests/` folder. Run `ruff check .` and `pytest` from the repo root (settings in `pyproject.toml`, tools in `requirements-dev.txt`).
 
 ## graphify
 A knowledge graph may exist in `graphify-out/`. This repo is small, so grep is usually enough. Run `graphify update .` after big changes only if the graph is being used.

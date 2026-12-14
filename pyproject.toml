@@ -1,0 +1,13 @@
+# Shared lint and test settings. Each tool keeps its own requirements.txt.
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["graphify-out", "scratch_test.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]  # long header strings and HTML are clearer on one line
+
+[tool.pytest.ini_options]
+testpaths = ["1_account_auditor/tests", "2_bin_notifier/tests", "3_competitor_radar/tests"]
+addopts = "--import-mode=importlib"

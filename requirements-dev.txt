@@ -1,0 +1,5 @@
+-r 1_account_auditor/requirements.txt
+-r 2_bin_notifier/requirements.txt
+-r 3_competitor_radar/requirements.txt
+pytest==9.2.0
+ruff==0.17.7
