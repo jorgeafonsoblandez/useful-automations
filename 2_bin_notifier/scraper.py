@@ -89,10 +89,10 @@ def fetch_page() -> str:
     return resp.text
 
 
-def parse_collection_dates(html: str) -> dict:
-    today = date.today()
+def parse_collection_dates(html: str, today: date | None = None) -> dict:
+    today = today or datetime.now(ZoneInfo("Pacific/Auckland")).date()
     result = {}
-    for icon, weekday_name, day_num, month_name in PATTERN.findall(html):
+    for icon, _weekday, day_num, month_name in PATTERN.findall(html):
         key = ICON_TO_KEY[icon]
         # "15 September" has no year -> assume the current year, and if
         # that date already fell more than ~6 months in the past, assume
@@ -167,7 +167,7 @@ def main():
     if due_tomorrow:
         msg = f"🗑️ Put out: {', '.join(due_tomorrow)} — collection is tomorrow ({tomorrow:%A %d %b})."
     else:
-        # This only runs once a week (Monday afternoon), so it must always
+        # This only runs once a week (Monday morning), so it must always
         # say something useful rather than staying silent — e.g. a public
         # holiday can push the actual date later than "tomorrow".
         by_date = sorted(collections.items(), key=lambda item: item[1])

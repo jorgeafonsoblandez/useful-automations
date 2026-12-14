@@ -7,9 +7,9 @@ free infrastructure — no server, no phone/PC that needs to stay on.
 Telegram Bot API · GitHub Secrets
 
 ## How it works
-1. A GitHub Actions workflow runs every Monday afternoon (NZ time) — the
-   evening before Tuesday's usual collection, when the bins need to go
-   out.
+1. A GitHub Actions workflow runs every Monday morning (about 06:15 NZ
+   time), the day before Tuesday's usual collection, so the reminder
+   arrives before the bins need to go out.
 2. It fetches my council's collection-day page for my specific address,
    using headers that satisfy the site's bot-protection checks
    (`sec-fetch-site: same-origin` + a same-domain `Referer`).
